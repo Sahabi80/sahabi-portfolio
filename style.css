@@ -1286,6 +1286,16 @@ body.light-mode{
 
 }
 
+.skill-level{
+
+    font-size:14px;
+
+    color:var(--secondary);
+
+    margin-top:8px;
+
+}
+
 @media(max-width:768px){
 
     .skills-grid{
