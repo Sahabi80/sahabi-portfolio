@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Particle Morph — Sahabi Khan</title>
+<meta name="description" content="Morphing particles demo: a sphere turns into Sahabi Khan, CSE Student, and Python • C++ • Java. Built with Canvas and JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-label="Particle animation canvas"></canvas>
+
+  <main class="panel">
+    <p class="eyebrow">PARTICLE MORPH DEMO</p>
+    <h1 id="current-label">Sahabi Khan</h1>
+    <p class="sub">Sphere &rarr; name &rarr; skills. Type anything and watch the particles spell it.</p>
+
+    <form id="morph-form" class="controls">
+      <input id="custom-text" type="text" maxlength="20" placeholder="Type a word, e.g. Emad" autocomplete="off" aria-label="Text for particles to spell">
+      <button type="submit">Animate</button>
+    </form>
+
+    <div class="buttons">
+      <button id="next-btn" type="button">Next &rarr;</button>
+      <button id="pause-btn" type="button">Pause</button>
+    </div>
+    <p class="hint">Auto-cycles every 4 seconds. Fewer particles on small screens so it stays smooth.</p>
+    <p class="credit">Canvas + JavaScript &middot; Improvised version of the morphing-particles idea &middot; Sahabi Khan</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
