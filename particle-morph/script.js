@@ -92,8 +92,8 @@ function sampleTextPoints(text) {
 }
 
 function sampleSpherePoints() {
-  const cx = W / 2, cy = H * 0.52;
-  const r = Math.min(W, H) * 0.28;
+  const cx = W / 2, cy = H * 0.70;
+  const r = Math.min(W, H) * 0.23;
   const points = [];
   for (let i = 0; i < particles.length; i++) {
     const a = Math.random() * Math.PI * 2;
@@ -104,9 +104,11 @@ function sampleSpherePoints() {
 }
 
 function applyStep(step, animate = true) {
-  const cy = H * 0.52;
+  const cy = H * 0.70;
   const points = step.kind === 'sphere' ? sampleSpherePoints() : sampleTextPoints(step.text);
-  const top = step.kind === 'sphere' ? cy - Math.min(W, H) * 0.28 : cy - 110;
+  // Text points come from a canvas H*0.55 tall, so shift them so their
+  // centre sits at cy, below the top panel.
+  const top = step.kind === 'sphere' ? cy - Math.min(W, H) * 0.23 : cy - H * 0.275;
   particles.forEach((p, i) => {
     const pt = points[i % points.length];
     // Text points are measured from the top of the offscreen canvas;
@@ -129,6 +131,22 @@ function restartCycle() {
   if (!paused) cycleTimer = setInterval(() => goTo(stepIndex + 1), 4000);
 }
 
+function drawParticle(p) {
+  // Glow: a soft halo first, then the bright core, blended additively
+  // like in the reference video.
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.beginPath();
+  ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+}
+
 function tick() {
   ctx.clearRect(0, 0, W, H);
   for (const p of particles) {
@@ -140,10 +158,7 @@ function tick() {
       p.x += p.vx;
       p.y += p.vy;
     }
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
+    drawParticle(p);
   }
   requestAnimationFrame(tick);
 }
@@ -172,12 +187,7 @@ resize();
 if (reducedMotion) {
   // Static frame only, no looping animation.
   applyStep(SEQUENCE[1], false);
-  for (const p of particles) {
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-    ctx.fill();
-  }
+  for (const p of particles) drawParticle(p);
 } else {
   restartCycle();
   requestAnimationFrame(tick);
