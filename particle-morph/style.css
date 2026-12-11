@@ -36,7 +36,7 @@ body {
   margin-top: 6px;
   font-size: 14px;
   letter-spacing: 4px;
-  color: #a78bfa;
+  color: #00e5ff;
   text-transform: uppercase;
 }
 
@@ -62,27 +62,27 @@ body {
   outline: none;
 }
 
-.controls input:focus { border-color: #6366f1; }
+.controls input:focus { border-color: #00e5ff; }
 
 .controls button {
   padding: 12px 20px;
   border: 0;
   border-radius: 8px;
-  background: #6366f1;
-  color: #fff;
+  background: #00b4ff;
+  color: #001018;
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }
 
-.controls button:hover { background: #5457e5; }
+.controls button:hover { background: #00e5ff; }
 
 .controls button#next-btn, .controls button#pause-btn {
   background: #1a1a1a;
   border: 1px solid #333;
 }
 
-.controls button#next-btn:hover, .controls button#pause-btn:hover { border-color: #6366f1; }
+.controls button#next-btn:hover, .controls button#pause-btn:hover { border-color: #00e5ff; }
 
 @media (max-width: 560px) {
   .controls input { width: min(260px, 55vw); }
