@@ -29,7 +29,7 @@ let angle = 0;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function particleCount() {
-  return window.innerWidth < 560 ? 700 : 1500;
+  return window.innerWidth < 560 ? 600 : 1200;
 }
 
 function center() {
@@ -63,8 +63,8 @@ function createParticles() {
       vx: 0, vy: 0,
       tx: W / 2, ty: H / 2,
       sx: s * Math.cos(a) * r, sy: u * r, sz: s * Math.sin(a) * r,
-      baseSize: 1.2 + Math.random() * 1.4,
-      size: 1.2 + Math.random() * 1.4,
+      baseSize: 0.9 + Math.random() * 0.9,
+      size: 0.9 + Math.random() * 0.9,
       color: COLORS[i % COLORS.length],
     });
   }
@@ -91,7 +91,7 @@ function sampleTextPoints(text) {
   octx.textBaseline = 'middle';
   octx.fillText(text, W / 2, off.height / 2);
   const data = octx.getImageData(0, 0, off.width, off.height).data;
-  const step = 4;
+  const step = 6;
   const points = [];
   for (let y = 0; y < off.height; y += step) {
     for (let x = 0; x < off.width; x += step) {
@@ -146,10 +146,10 @@ function restartCycle() {
 function drawParticle(p) {
   // Strong glow, like the video: soft halo + bright core, additive.
   ctx.globalCompositeOperation = 'lighter';
-  ctx.globalAlpha = 0.32;
+  ctx.globalAlpha = 0.18;
   ctx.fillStyle = p.color;
   ctx.beginPath();
-  ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
+  ctx.arc(p.x, p.y, p.size * 2.5, 0, Math.PI * 2);
   ctx.fill();
   ctx.globalAlpha = 1;
   ctx.beginPath();
